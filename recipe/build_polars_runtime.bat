@@ -1,4 +1,4 @@
-cd %PKG_NAME%
+cd %RUNTIME_PKG_NAME%
 if %ERRORLEVEL% neq 0 exit 1
 
 powershell -NoProfile -Command "Get-CimInstance Win32_LogicalDisk | Select-Object DeviceID, Size, FreeSpace | Format-Table -AutoSize"
@@ -17,6 +17,11 @@ if "%target_platform%"=="win-arm64" (
 copy %RECIPE_DIR%\cargo-auditable-wrapper.bat %BUILD_PREFIX%\Library\bin\cargo-auditable-wrapper.bat
 if %ERRORLEVEL% neq 0 exit 1
 set "CARGO=cargo-auditable-wrapper.bat"
+
+rem Build with polars' own distribution profile (fat LTO, codegen-units=1), but with
+rem line tables. The .pdb is copied next to the .pyd below and shipped in polars-runtime-*-dbg.
+set CARGO_PROFILE_DIST_RELEASE_DEBUG=line-tables-only
+set "MATURIN_PEP517_ARGS=--profile dist-release"
 
 rem The git CLI on PATH is MSYS2's m2-git (via m2-base), whose https remote helper
 rem aborts when cargo fetches git dependencies (e.g. color-backtrace). Use cargo's
@@ -40,7 +45,7 @@ set cfg=
 rem aarch64 has no baseline feature/tuning split, leave RUSTFLAGS and CFLAGS as they are
 if not "%arch%"=="x86_64" goto :build
 
-if "%PKG_NAME%"=="polars-runtime-compat" (
+if "%RUNTIME_PKG_NAME%"=="polars-runtime-compat" (
     set tune_cpu=%COMPAT_TUNE_CPU%
     set features=%COMPAT_FEATURES%
     set cc_features=%COMPAT_CC_FEATURES%
@@ -62,6 +67,13 @@ if "%tune_cpu%"=="" (
 :build
 %PYTHON% -m pip install . -vv
 if %ERRORLEVEL% neq 0 exit %ERRORLEVEL%
+
+set "module_dir=%SP_DIR%\_%RUNTIME_PKG_NAME:-=_%"
+set pdb=
+for /f "delims=" %%f in ('dir /s /b target\_polars_runtime.pdb ^| findstr /i "\\dist-release\\_polars_runtime.pdb"') do set "pdb=%%f"
+if "%pdb%"=="" exit 1
+copy "%pdb%" "%module_dir%\_polars_runtime.pdb"
+if %ERRORLEVEL% neq 0 exit 1
 
 cd .\py-polars\runtime
 cargo-bundle-licenses --format yaml --output ..\..\THIRDPARTY.yml
