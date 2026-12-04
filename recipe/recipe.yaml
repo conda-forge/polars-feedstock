@@ -88,6 +88,11 @@ outputs:
       python:
         version_independent: ${{ is_abi3 }}
       files:
+        # only take the runtime from the staging prefix, running pip / maturin in the
+        # host env can leave e.g. their .pyc files behind
+        include:
+          - "**/_polars_runtime_${{ polars_runtime }}/**"
+          - "**/polars_runtime_${{ polars_runtime }}-${{ version }}.dist-info/**"
         exclude:
           # split debug info goes into polars-runtime-*-dbg
           - "**/_polars_runtime_${{ polars_runtime }}/*.debug"
