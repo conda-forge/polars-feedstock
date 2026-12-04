@@ -116,7 +116,9 @@ outputs:
           site_packages:
             - _polars_runtime_${{ polars_runtime }}/__init__.py
             - _polars_runtime_${{ polars_runtime }}/build_feature_flags.py
-            - _polars_runtime_${{ polars_runtime }}/__pycache__/*.pyc
+            # rattler-build drops .pyc files from version independent (abi3) packages
+            - if: not is_abi3
+              then: _polars_runtime_${{ polars_runtime }}/__pycache__/*.pyc
             - if: is_abi3
               then: _polars_runtime_${{ polars_runtime }}/_polars_runtime.${{ 'abi3.so' if unix else 'pyd' }}
               else: _polars_runtime_${{ polars_runtime }}/_polars_runtime.${{ '*.so' if unix else '*.pyd' }}
