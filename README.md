@@ -34,6 +34,21 @@ Documentation: https://docs.pola.rs/
 
 Polars is a DataFrame interface on top of an OLAP Query Engine implemented in Rust using Apache Arrow Columnar Format as the memory model.
 
+About polars-runtime-32-dbg
+---------------------------
+
+Home: https://github.com/pola-rs/polars
+
+Package license: MIT
+
+Summary: Debug info for polars-runtime-32
+
+Development: https://github.com/pola-rs/polars
+
+Documentation: https://docs.pola.rs/
+
+Polars is a DataFrame interface on top of an OLAP Query Engine implemented in Rust using Apache Arrow Columnar Format as the memory model.
+
 About polars-runtime-64
 -----------------------
 
@@ -49,6 +64,21 @@ Documentation: https://docs.pola.rs/
 
 Polars is a DataFrame interface on top of an OLAP Query Engine implemented in Rust using Apache Arrow Columnar Format as the memory model.
 
+About polars-runtime-64-dbg
+---------------------------
+
+Home: https://github.com/pola-rs/polars
+
+Package license: MIT
+
+Summary: Debug info for polars-runtime-64
+
+Development: https://github.com/pola-rs/polars
+
+Documentation: https://docs.pola.rs/
+
+Polars is a DataFrame interface on top of an OLAP Query Engine implemented in Rust using Apache Arrow Columnar Format as the memory model.
+
 About polars-runtime-compat
 ---------------------------
 
@@ -57,6 +87,21 @@ Home: https://github.com/pola-rs/polars
 Package license: MIT
 
 Summary: Dataframes powered by a multithreaded, vectorized query engine, written in Rust
+
+Development: https://github.com/pola-rs/polars
+
+Documentation: https://docs.pola.rs/
+
+Polars is a DataFrame interface on top of an OLAP Query Engine implemented in Rust using Apache Arrow Columnar Format as the memory model.
+
+About polars-runtime-compat-dbg
+-------------------------------
+
+Home: https://github.com/pola-rs/polars
+
+Package license: MIT
+
+Summary: Debug info for polars-runtime-compat
 
 Development: https://github.com/pola-rs/polars
 
@@ -271,8 +316,11 @@ Current release info
 | --- | --- | --- | --- |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-polars-green.svg)](https://anaconda.org/conda-forge/polars) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/polars.svg)](https://anaconda.org/conda-forge/polars) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/polars.svg)](https://anaconda.org/conda-forge/polars) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/polars.svg)](https://anaconda.org/conda-forge/polars) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-polars--runtime--32-green.svg)](https://anaconda.org/conda-forge/polars-runtime-32) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/polars-runtime-32.svg)](https://anaconda.org/conda-forge/polars-runtime-32) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/polars-runtime-32.svg)](https://anaconda.org/conda-forge/polars-runtime-32) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/polars-runtime-32.svg)](https://anaconda.org/conda-forge/polars-runtime-32) |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-polars--runtime--32--dbg-green.svg)](https://anaconda.org/conda-forge/polars-runtime-32-dbg) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/polars-runtime-32-dbg.svg)](https://anaconda.org/conda-forge/polars-runtime-32-dbg) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/polars-runtime-32-dbg.svg)](https://anaconda.org/conda-forge/polars-runtime-32-dbg) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/polars-runtime-32-dbg.svg)](https://anaconda.org/conda-forge/polars-runtime-32-dbg) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-polars--runtime--64-green.svg)](https://anaconda.org/conda-forge/polars-runtime-64) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/polars-runtime-64.svg)](https://anaconda.org/conda-forge/polars-runtime-64) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/polars-runtime-64.svg)](https://anaconda.org/conda-forge/polars-runtime-64) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/polars-runtime-64.svg)](https://anaconda.org/conda-forge/polars-runtime-64) |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-polars--runtime--64--dbg-green.svg)](https://anaconda.org/conda-forge/polars-runtime-64-dbg) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/polars-runtime-64-dbg.svg)](https://anaconda.org/conda-forge/polars-runtime-64-dbg) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/polars-runtime-64-dbg.svg)](https://anaconda.org/conda-forge/polars-runtime-64-dbg) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/polars-runtime-64-dbg.svg)](https://anaconda.org/conda-forge/polars-runtime-64-dbg) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-polars--runtime--compat-green.svg)](https://anaconda.org/conda-forge/polars-runtime-compat) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/polars-runtime-compat.svg)](https://anaconda.org/conda-forge/polars-runtime-compat) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/polars-runtime-compat.svg)](https://anaconda.org/conda-forge/polars-runtime-compat) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/polars-runtime-compat.svg)](https://anaconda.org/conda-forge/polars-runtime-compat) |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-polars--runtime--compat--dbg-green.svg)](https://anaconda.org/conda-forge/polars-runtime-compat-dbg) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/polars-runtime-compat-dbg.svg)](https://anaconda.org/conda-forge/polars-runtime-compat-dbg) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/polars-runtime-compat-dbg.svg)](https://anaconda.org/conda-forge/polars-runtime-compat-dbg) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/polars-runtime-compat-dbg.svg)](https://anaconda.org/conda-forge/polars-runtime-compat-dbg) |
 
 Installing polars
 =================
@@ -291,7 +339,7 @@ How to use
 <summary>With conda</summary>
 
 ```
-conda install polars polars-runtime-32 polars-runtime-64 polars-runtime-compat
+conda install polars polars-runtime-32 polars-runtime-32-dbg polars-runtime-64 polars-runtime-64-dbg polars-runtime-compat polars-runtime-compat-dbg
 ```
 
 </details>
@@ -300,7 +348,7 @@ conda install polars polars-runtime-32 polars-runtime-64 polars-runtime-compat
 <summary>With mamba</summary>
 
 ```
-mamba install polars polars-runtime-32 polars-runtime-64 polars-runtime-compat
+mamba install polars polars-runtime-32 polars-runtime-32-dbg polars-runtime-64 polars-runtime-64-dbg polars-runtime-compat polars-runtime-compat-dbg
 ```
 
 </details>
@@ -310,9 +358,9 @@ mamba install polars polars-runtime-32 polars-runtime-64 polars-runtime-compat
 
 ```
 # for adding to your local project
-pixi add polars polars-runtime-32 polars-runtime-64 polars-runtime-compat
+pixi add polars polars-runtime-32 polars-runtime-32-dbg polars-runtime-64 polars-runtime-64-dbg polars-runtime-compat polars-runtime-compat-dbg
 # for installing globally
-pixi global install polars polars-runtime-32 polars-runtime-64 polars-runtime-compat
+pixi global install polars polars-runtime-32 polars-runtime-32-dbg polars-runtime-64 polars-runtime-64-dbg polars-runtime-compat polars-runtime-compat-dbg
 ```
 
 </details>
