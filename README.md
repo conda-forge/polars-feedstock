@@ -1,23 +1,8 @@
-About polars-feedstock
-======================
+About polars-runtime-32-feedstock
+=================================
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/polars-feedstock/blob/main/LICENSE.txt)
 
-
-About polars
-------------
-
-Home: https://github.com/pola-rs/polars
-
-Package license: MIT
-
-Summary: Dataframes powered by a multithreaded, vectorized query engine, written in Rust
-
-Development: https://github.com/pola-rs/polars
-
-Documentation: https://docs.pola.rs/
-
-Polars is a DataFrame interface on top of an OLAP Query Engine implemented in Rust using Apache Arrow Columnar Format as the memory model.
 
 About polars-runtime-32
 -----------------------
@@ -109,6 +94,21 @@ Documentation: https://docs.pola.rs/
 
 Polars is a DataFrame interface on top of an OLAP Query Engine implemented in Rust using Apache Arrow Columnar Format as the memory model.
 
+About polars
+------------
+
+Home: https://github.com/pola-rs/polars
+
+Package license: MIT
+
+Summary: Dataframes powered by a multithreaded, vectorized query engine, written in Rust
+
+Development: https://github.com/pola-rs/polars
+
+Documentation: https://docs.pola.rs/
+
+Polars is a DataFrame interface on top of an OLAP Query Engine implemented in Rust using Apache Arrow Columnar Format as the memory model.
+
 Current build status
 ====================
 
@@ -134,90 +134,6 @@ Current build status
         <table>
           <thead><tr><th>Variant</th><th>Status</th></tr></thead>
           <tbody><tr>
-              <td>linux_64_is_abi3falsepolars_runtime32</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=16367&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/polars-feedstock?branchName=main&jobName=linux&configuration=linux%20linux_64_is_abi3falsepolars_runtime32" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>linux_64_is_abi3falsepolars_runtime64</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=16367&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/polars-feedstock?branchName=main&jobName=linux&configuration=linux%20linux_64_is_abi3falsepolars_runtime64" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>linux_64_is_abi3falsepolars_runtimecompat</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=16367&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/polars-feedstock?branchName=main&jobName=linux&configuration=linux%20linux_64_is_abi3falsepolars_runtimecompat" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>linux_64_is_abi3truepolars_runtime32</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=16367&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/polars-feedstock?branchName=main&jobName=linux&configuration=linux%20linux_64_is_abi3truepolars_runtime32" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>linux_64_is_abi3truepolars_runtime64</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=16367&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/polars-feedstock?branchName=main&jobName=linux&configuration=linux%20linux_64_is_abi3truepolars_runtime64" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>linux_64_is_abi3truepolars_runtimecompat</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=16367&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/polars-feedstock?branchName=main&jobName=linux&configuration=linux%20linux_64_is_abi3truepolars_runtimecompat" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>linux_aarch64_is_abi3falsepolars_runtime32python3.14.____cp314t</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=16367&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/polars-feedstock?branchName=main&jobName=linux&configuration=linux%20linux_aarch64_is_abi3falsepolars_runtime32python3.14.____cp314t" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>linux_aarch64_is_abi3falsepolars_runtime64python3.14.____cp314t</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=16367&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/polars-feedstock?branchName=main&jobName=linux&configuration=linux%20linux_aarch64_is_abi3falsepolars_runtime64python3.14.____cp314t" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>linux_aarch64_is_abi3falsepolars_runtimecompatpython3.14.____cp314t</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=16367&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/polars-feedstock?branchName=main&jobName=linux&configuration=linux%20linux_aarch64_is_abi3falsepolars_runtimecompatpython3.14.____cp314t" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>linux_aarch64_is_abi3truepolars_runtime32python3.11.____cpython</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=16367&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/polars-feedstock?branchName=main&jobName=linux&configuration=linux%20linux_aarch64_is_abi3truepolars_runtime32python3.11.____cpython" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>linux_aarch64_is_abi3truepolars_runtime64python3.11.____cpython</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=16367&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/polars-feedstock?branchName=main&jobName=linux&configuration=linux%20linux_aarch64_is_abi3truepolars_runtime64python3.11.____cpython" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>linux_aarch64_is_abi3truepolars_runtimecompatpython3.11.____cpython</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=16367&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/polars-feedstock?branchName=main&jobName=linux&configuration=linux%20linux_aarch64_is_abi3truepolars_runtimecompatpython3.11.____cpython" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
               <td>osx_64_is_abi3falsepolars_runtime32python3.14.____cp314t</td>
               <td>
                 <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=16367&branchName=main">
@@ -322,10 +238,10 @@ Current release info
 | [![Conda Recipe](https://img.shields.io/badge/recipe-polars--runtime--compat-green.svg)](https://anaconda.org/conda-forge/polars-runtime-compat) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/polars-runtime-compat.svg)](https://anaconda.org/conda-forge/polars-runtime-compat) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/polars-runtime-compat.svg)](https://anaconda.org/conda-forge/polars-runtime-compat) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/polars-runtime-compat.svg)](https://anaconda.org/conda-forge/polars-runtime-compat) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-polars--runtime--compat--dbg-green.svg)](https://anaconda.org/conda-forge/polars-runtime-compat-dbg) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/polars-runtime-compat-dbg.svg)](https://anaconda.org/conda-forge/polars-runtime-compat-dbg) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/polars-runtime-compat-dbg.svg)](https://anaconda.org/conda-forge/polars-runtime-compat-dbg) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/polars-runtime-compat-dbg.svg)](https://anaconda.org/conda-forge/polars-runtime-compat-dbg) |
 
-Installing polars
-=================
+Installing polars-runtime-32
+============================
 
-Installing `polars` from the `conda-forge` channel can be achieved by adding `conda-forge` to your channels with:
+Installing `polars-runtime-32` from the `conda-forge` channel can be achieved by adding `conda-forge` to your channels with:
 
 ```
 conda config --add channels conda-forge
@@ -454,17 +370,17 @@ Terminology
                   produce the finished article (built conda distributions)
 
 
-Updating polars-feedstock
-=========================
+Updating polars-runtime-32-feedstock
+====================================
 
-If you would like to improve the polars recipe or build a new
+If you would like to improve the polars-runtime-32 recipe or build a new
 package version, please fork this repository and submit a PR. Upon submission,
 your changes will be run on the appropriate platforms to give the reviewer an
 opportunity to confirm that the changes result in a successful build. Once
 merged, the recipe will be re-built and uploaded automatically to the
 `conda-forge` channel, whereupon the built conda packages will be available for
 everybody to install and use from the `conda-forge` channel.
-Note that all branches in the conda-forge/polars-feedstock are
+Note that all branches in the conda-forge/polars-runtime-32-feedstock are
 immediately built and any created packages are uploaded, so PRs should be based
 on branches in forks, and branches in the main repository should only be used to
 build distinct package versions.
