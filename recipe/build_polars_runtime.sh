@@ -77,7 +77,9 @@ $PYTHON -m pip install . -vv
 # Debuggers look for it next to the module.
 module=$(ls ${SP_DIR}/_${RUNTIME_PKG_NAME//-/_}/_polars_runtime.*so)
 if [[ $target_platform == osx-* ]]; then
-  dsym=$(ls -d target/*/dist-release/lib_polars_runtime.dylib.dSYM target/dist-release/lib_polars_runtime.dylib.dSYM 2>/dev/null | head -n1)
+  for dsym in target/*/dist-release/lib_polars_runtime.dylib.dSYM target/dist-release/lib_polars_runtime.dylib.dSYM; do
+    [[ -e "$dsym" ]] && break
+  done
   cp -RL "$dsym" "${module}.dSYM"
   mv "${module}.dSYM/Contents/Resources/DWARF/lib_polars_runtime.dylib" "${module}.dSYM/Contents/Resources/DWARF/$(basename ${module})"
   # only needed to re-run dsymutil

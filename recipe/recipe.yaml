@@ -111,12 +111,16 @@ outputs:
               then: ${{ python_min }}.*
             - "*"
       - package_contents:
+          # strict: make sure no debug info ends up in this package
+          strict: true
           site_packages:
             - _polars_runtime_${{ polars_runtime }}/__init__.py
+            - _polars_runtime_${{ polars_runtime }}/build_feature_flags.py
+            - _polars_runtime_${{ polars_runtime }}/__pycache__/*.pyc
             - if: is_abi3
               then: _polars_runtime_${{ polars_runtime }}/_polars_runtime.${{ 'abi3.so' if unix else 'pyd' }}
               else: _polars_runtime_${{ polars_runtime }}/_polars_runtime.${{ '*.so' if unix else '*.pyd' }}
-            - polars_runtime_${{ polars_runtime }}-${{ version }}.dist-info/*
+            - polars_runtime_${{ polars_runtime }}-${{ version }}.dist-info/**
       - if: is_abi3
         then:
           requirements:
@@ -152,6 +156,8 @@ outputs:
         - ${{ pin_subpackage('polars-runtime-' ~ polars_runtime, exact=True) }}
     tests:
       - package_contents:
+          # strict: only the debug info belongs in this package
+          strict: true
           site_packages:
             - if: linux
               then: _polars_runtime_${{ polars_runtime }}/*.debug
