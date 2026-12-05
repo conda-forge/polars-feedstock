@@ -6,3 +6,6 @@ polars_runtime:
   - "compat"
 github_actions_labels:               # [win and x86_64]
   - namespace-profile-8cpu-on-win-64 # [win and x86_64]
+# fat LTO + debug info runs out of memory on the azure runners
+github_actions_labels:                 # [linux]
+  - namespace-profile-8cpu-on-linux-64 # [linux]

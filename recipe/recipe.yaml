@@ -37,17 +37,16 @@ source:
         - patches/0001-Call-statx-via-raw-syscall.patch
 
 build:
-  number: 1
+  number: 2
 
 outputs:
-  - package:
-      name: polars-runtime-${{ polars_runtime }}
+  - staging:
+      name: polars-runtime-${{ polars_runtime }}-build
     build:
       script:
         file: build_polars_runtime
-      skip: is_abi3 and not is_python_min
-      python:
-        version_independent: ${{ is_abi3 }}
+        env:
+          RUNTIME_PKG_NAME: polars-runtime-${{ polars_runtime }}
     requirements:
       build:
         - if: build_platform != target_platform
@@ -80,6 +79,31 @@ outputs:
             - python-abi3
         - pip
         - maturin >=1.3.2,<2
+
+  - package:
+      name: polars-runtime-${{ polars_runtime }}
+    inherit: polars-runtime-${{ polars_runtime }}-build
+    build:
+      skip: is_abi3 and not is_python_min
+      python:
+        version_independent: ${{ is_abi3 }}
+      files:
+        # only take the runtime from the staging prefix, running pip / maturin in the
+        # host env can leave e.g. their .pyc files behind
+        include:
+          - "**/_polars_runtime_${{ polars_runtime }}/**"
+          - "**/polars_runtime_${{ polars_runtime }}-${{ version }}.dist-info/**"
+        exclude:
+          # split debug info goes into polars-runtime-*-dbg
+          - "**/_polars_runtime_${{ polars_runtime }}/*.debug"
+          - "**/_polars_runtime_${{ polars_runtime }}/*.dSYM/**"
+          - "**/_polars_runtime_${{ polars_runtime }}/*.pdb"
+    requirements:
+      host:
+        - python
+        - if: is_abi3
+          then:
+            - python-abi3
       run:
         - python
     tests:
@@ -92,12 +116,18 @@ outputs:
               then: ${{ python_min }}.*
             - "*"
       - package_contents:
+          # strict: make sure no debug info ends up in this package
+          strict: true
           site_packages:
             - _polars_runtime_${{ polars_runtime }}/__init__.py
+            - _polars_runtime_${{ polars_runtime }}/build_feature_flags.py
+            # rattler-build drops .pyc files from version independent (abi3) packages
+            - if: not is_abi3
+              then: _polars_runtime_${{ polars_runtime }}/__pycache__/*.pyc
             - if: is_abi3
               then: _polars_runtime_${{ polars_runtime }}/_polars_runtime.${{ 'abi3.so' if unix else 'pyd' }}
               else: _polars_runtime_${{ polars_runtime }}/_polars_runtime.${{ '*.so' if unix else '*.pyd' }}
-            - polars_runtime_${{ polars_runtime }}-${{ version }}.dist-info/*
+            - polars_runtime_${{ polars_runtime }}-${{ version }}.dist-info/**
       - if: is_abi3
         then:
           requirements:
@@ -108,6 +138,42 @@ outputs:
               then: abi3audit $SP_DIR/_polars_runtime_${{ polars_runtime }}/_polars_runtime.abi3.so -s -v --assume-minimum-abi3 ${{ python_min }}
               else: abi3audit %SP_DIR%\_polars_runtime_${{ polars_runtime }}\_polars_runtime.pyd -s -v --assume-minimum-abi3 ${{ python_min }}
     about:
+      license_file:
+        - polars-runtime-${{ polars_runtime }}/LICENSE
+        - polars-runtime-${{ polars_runtime }}/THIRDPARTY.yml
+
+  - package:
+      name: polars-runtime-${{ polars_runtime }}-dbg
+    inherit: polars-runtime-${{ polars_runtime }}-build
+    build:
+      skip: is_abi3 and not is_python_min
+      python:
+        version_independent: ${{ is_abi3 }}
+      files:
+        - "**/_polars_runtime_${{ polars_runtime }}/*.debug"
+        - "**/_polars_runtime_${{ polars_runtime }}/*.dSYM/**"
+        - "**/_polars_runtime_${{ polars_runtime }}/*.pdb"
+    requirements:
+      host:
+        - python
+        - if: is_abi3
+          then:
+            - python-abi3
+      run:
+        - ${{ pin_subpackage('polars-runtime-' ~ polars_runtime, exact=True) }}
+    tests:
+      - package_contents:
+          # strict: only the debug info belongs in this package
+          strict: true
+          site_packages:
+            - if: linux
+              then: _polars_runtime_${{ polars_runtime }}/*.debug
+            - if: osx
+              then: _polars_runtime_${{ polars_runtime }}/*.dSYM/**
+            - if: win
+              then: _polars_runtime_${{ polars_runtime }}/*.pdb
+    about:
+      summary: Debug info for polars-runtime-${{ polars_runtime }}
       license_file:
         - polars-runtime-${{ polars_runtime }}/LICENSE
         - polars-runtime-${{ polars_runtime }}/THIRDPARTY.yml
